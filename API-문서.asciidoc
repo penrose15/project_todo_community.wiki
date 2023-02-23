@@ -18,7 +18,7 @@ Authorization: Bearer (accessToken)
 Refresh: Bearer (refreshToken)
 Accept: application/json
 Content-Length: 123
-Host: docs.api.com
+Host: http://todolist-community:8080
 
 {
   "title" : "title",
