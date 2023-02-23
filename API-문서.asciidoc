@@ -1,0 +1,980 @@
+
+= Spring REST Docs
+:toc: left
+:toclevels: 2
+:sectlinks:
+
+[[todo]]
+== Todo
+[[todo-post]]
+=== todo-post
+
+==== Http Request
+[source,http,options="nowrap"]
+----
+POST /api/todo/posts HTTP/1.1
+Content-Type: application/json;charset=UTF-8
+Authorization: Bearer (accessToken)
+Refresh: Bearer (refreshToken)
+Accept: application/json
+Content-Length: 123
+Host: docs.api.com
+
+{
+  "title" : "title",
+  "content" : "content",
+  "expose" : "PUBLIC",
+  "priority" : 4,
+  "endDate" : "2023-02-10"
+}
+----
+
+==== Request field
+|===
+|Path|Type|Description
+
+|`+title+`
+|`+String+`
+|제목
+
+|`+content+`
+|`+String+`
+|본문
+
+|`+expose+`
+|`+String+`
+|공개여부
+
+|`+priority+`
+|`+Number+`
+|우선순위
+
+|`+endDate+`
+|`+String+`
+|마감 날자
+
+|===
+
+==== Response Body
+[source,options="nowrap"]
+----
+1
+----
+
+[[todo-patch]]
+=== todo-patch
+
+==== Http Request
+[source,http,options="nowrap"]
+----
+PATCH /api/todo/posts/1 HTTP/1.1
+Content-Type: application/json;charset=UTF-8
+Authorization: Bearer (accessToken)
+Refresh: Bearer (refreshToken)
+Accept: application/json
+Content-Length: 149
+Host: docs.api.com
+
+{
+  "title" : "patch title",
+  "content" : "patch content",
+  "status" : true,
+  "expose" : "",
+  "priority" : 0,
+  "endDate" : "2023-02-15"
+}
+----
+
+==== PathParameters
+.+/api/todo/posts/{id}+
+|===
+|Parameter|Description
+
+|`+id+`
+|todo 식별자
+
+|===
+
+==== Request field
+|===
+|Path|Type|Description
+
+|`+title+`
+|`+String+`
+|todo제목
+
+|`+content+`
+|`+String+`
+|todo본문
+
+|`+status+`
+|`+Boolean+`
+|실행/미실행
+
+|`+priority+`
+|`+Number+`
+|우선순위
+
+|`+expose+`
+|`+String+`
+|공개/비공개
+
+|`+endDate+`
+|`+String+`
+|마감날짜
+
+|===
+
+==== Response body
+[source,options="nowrap"]
+----
+1
+----
+
+[[todo-get]]
+=== Todo-get
+
+==== Http Request
+[source,http,options="nowrap"]
+----
+GET /api/todo/posts/1 HTTP/1.1
+Content-Type: application/json;charset=UTF-8
+Authorization: Bearer (accessToken)
+Refresh: Bearer (refreshToken)
+Accept: application/json
+Host: docs.api.com
+
+----
+
+==== PathParameters
+.+/api/todo/posts/{id}+
+|===
+|Parameter|Description
+
+|`+id+`
+|todo 식별자
+
+|===
+==== Response body
+[source,options="nowrap"]
+----
+{
+  "title" : "title",
+  "content" : "content",
+  "status" : true,
+  "expose" : "PUBLIC",
+  "endDate" : "2023-02-21"
+}
+----
+
+
+[[todo-get-done]]
+=== Todos-get-done
+
+==== Http Request
+[source,http,options="nowrap"]
+----
+GET /api/todo/posts/done/1 HTTP/1.1
+Content-Type: application/json;charset=UTF-8
+Authorization: Bearer (accessToken)
+Refresh: Bearer (refreshToken)
+Accept: application/json
+Host: docs.api.com
+
+----
+==== PathParameters
+.+/api/todo/posts/done/{id}+
+|===
+|Parameter|Description
+
+|`+id+`
+|todo식별자
+
+|===
+==== Response body
+[source,options="nowrap"]
+----
+1
+----
+
+
+[[todo-get-day]]
+=== Todo-get-day
+
+==== Http Request
+[source,http,options="nowrap"]
+----
+GET /api/todo/posts/days?page=1&size=10&date=2023-02-09 HTTP/1.1
+Content-Type: application/json;charset=UTF-8
+Authorization: Bearer (accessToken)
+Refresh: Bearer (refreshToken)
+Accept: application/json
+Content-Length: 125
+Host: docs.api.com
+
+[ {
+  "id" : 1,
+  "title" : "title1",
+  "status" : true
+}, {
+  "id" : 2,
+  "title" : "title2",
+  "status" : false
+} ]
+----
+==== Request Parameters
+|===
+|Parameter|Description
+
+|`+page+`
+|현재 페이지
+
+|`+size+`
+|페이지 당 크기
+
+|`+date+`
+|검색하고자 하는 날짜
+
+|===
+==== Response field
+|===
+|Path|Type|Description
+
+|`+data+`
+|`+Array+`
+|todo-list
+
+|`+data.[]id+`
+|`+Number+`
+|todo 식별자
+
+|`+data.[]title+`
+|`+String+`
+|todo 제목
+
+|`+data.[]status+`
+|`+Boolean+`
+|todo 실행/미실행
+
+|`+pageInfo+`
+|`+Object+`
+|페이지 정보
+
+|`+pageInfo.page+`
+|`+Number+`
+|page
+
+|`+pageInfo.size+`
+|`+Number+`
+|size
+
+|`+pageInfo.totalElements+`
+|`+Number+`
+|totalElements
+
+|`+pageInfo.totalPages+`
+|`+Number+`
+|totalPages
+
+|===
+==== Response body
+[source,options="nowrap"]
+----
+{
+  "data" : [ {
+    "id" : 1,
+    "title" : "title1",
+    "status" : true
+  }, {
+    "id" : 2,
+    "title" : "title2",
+    "status" : false
+  } ],
+  "pageInfo" : {
+    "page" : 1,
+    "size" : 10,
+    "totalElements" : 2,
+    "totalPages" : 1
+  }
+}
+----
+
+
+[[todo-delete]]
+=== Todo-delete
+
+==== Http Request
+[source,http,options="nowrap"]
+----
+DELETE /api/todo/posts/1 HTTP/1.1
+Content-Type: application/json;charset=UTF-8
+Authorization: Bearer (accessToken)
+Refresh: Bearer (refreshToken)
+Accept: application/json
+Host: docs.api.com
+
+----
+==== PathParameters
+.+/api/todo/posts/{id}+
+|===
+|Parameter|Description
+
+|`+id+`
+|todo 식별자
+
+|===
+==== Http Response
+[source,http,options="nowrap"]
+----
+HTTP/1.1 204 No Content
+
+----
+
+[[todos-delete]]
+=== Todos-delete
+
+==== Http Request
+[source,http,options="nowrap"]
+----
+DELETE /api/todo/posts HTTP/1.1
+Content-Type: application/json;charset=UTF-8
+Authorization: Bearer (accessToken)
+Refresh: Bearer (refreshToken)
+Accept: application/json
+Content-Length: 24
+Host: docs.api.com
+
+{
+  "ids" : [ 1, 2 ]
+}
+----
+==== Request-body
+[source,options="nowrap"]
+----
+{
+  "ids" : [ 1, 2 ]
+}
+----
+==== Request field
+|===
+|Path|Type|Description
+
+|`+ids+`
+|`+Array+`
+|삭제할 todo들의 식별자 리스트
+
+|===
+==== Http Response
+[source,http,options="nowrap"]
+----
+HTTP/1.1 204 No Content
+
+----
+
+[[Users]]
+== Users
+
+[[user-signUp]]
+=== user-signUp
+
+==== Http Request
+[source,http,options="nowrap"]
+----
+POST /api/user/account HTTP/1.1
+Content-Type: application/json;charset=UTF-8
+Accept: application/json
+Content-Length: 62
+Host: docs.api.com
+
+{
+  "email" : "abc@gmail.com",
+  "password" : "abcd1234!"
+}
+----
+==== Request Body
+[source,options="nowrap"]
+----
+{
+  "email" : "abc@gmail.com",
+  "password" : "abcd1234!"
+}
+----
+==== Request Field
+|===
+|Path|Type|Description
+
+|`+email+`
+|`+String+`
+|회원 이메일
+
+|`+password+`
+|`+String+`
+|회원 비번
+
+|===
+==== Http Response
+[source,http,options="nowrap"]
+----
+HTTP/1.1 201 Created
+
+----
+
+[[user-joinTeam]]
+=== user-joinTeam
+
+==== Http Request
+[source,http,options="nowrap"]
+----
+PATCH /api/user/team/1 HTTP/1.1
+Content-Type: application/json;charset=UTF-8
+Authorization: Bearer (accessToken)
+Refresh: Bearer (refreshToken)
+Accept: application/json
+Host: docs.api.com
+
+----
+
+==== PathParameter
+.+/api/user/team/{teamId}+
+|===
+|Parameter|Description
+
+|`+teamId+`
+|team 식별자
+
+|===
+==== Response Body
+[source,options="nowrap"]
+----
+0
+----
+
+[[user-withdrawal-team]]
+=== user-withdrawal-team
+
+==== Http Request
+[source,http,options="nowrap"]
+----
+PATCH /api/user/withdrawal HTTP/1.1
+Content-Type: application/json;charset=UTF-8
+Authorization: Bearer (accessToken)
+Refresh: Bearer (refreshToken)
+Accept: application/json
+Host: docs.api.com
+
+----
+
+==== Http Response
+[source,http,options="nowrap"]
+----
+HTTP/1.1 204 No Content
+
+----
+
+[[Team]]
+== Team
+
+[[create_team]]
+=== create_team
+
+==== Http Request
+[source,http,options="nowrap"]
+----
+POST /api/team HTTP/1.1
+Content-Type: application/json;charset=UTF-8
+Authorization: Bearer (accessToken)
+Refresh: Bearer (refreshToken)
+Accept: application/json
+Content-Length: 182
+Host: docs.api.com
+
+{
+  "title" : "title",
+  "explanation" : "투두리스트와 달성도를 다른 사람들과 공유하면서 동기부여를 일으키세요",
+  "limit" : 6,
+  "criteria" : 0
+}
+----
+==== Request Body
+[source,options="nowrap"]
+----
+{
+  "title" : "title",
+  "explanation" : "투두리스트와 달성도를 다른 사람들과 공유하면서 동기부여를 일으키세요",
+  "limit" : 6,
+  "criteria" : 0
+}
+----
+==== Request Field
+|===
+|Path|Type|Description
+
+|`+title+`
+|`+String+`
+|팀 이름
+
+|`+explanation+`
+|`+String+`
+|팀 설명 및 규칙
+
+|`+limit+`
+|`+Number+`
+|팀 인원 제한
+
+|`+criteria+`
+|`+Number+`
+|강퇴 기준
+
+|===
+==== Http Response
+[source,http,options="nowrap"]
+----
+HTTP/1.1 201 Created
+Content-Type: application/json
+Content-Length: 1
+
+1
+----
+==== Response Body
+[source,options="nowrap"]
+----
+1
+----
+
+[[update_team]]
+=== update_team
+
+==== Http Request
+[source,http,options="nowrap"]
+----
+PATCH /api/team/1 HTTP/1.1
+Content-Type: application/json;charset=UTF-8
+Authorization: Bearer (accessToken)
+Refresh: Bearer (refreshToken)
+Accept: application/json
+Content-Length: 112
+Host: docs.api.com
+
+{
+  "title" : "patch title",
+  "explanation" : "수정된 팀 설명글",
+  "limit" : 5,
+  "criteria" : 2
+}
+----
+=== Path Parameter
+.+/api/team/{id}+
+|===
+|Parameter|Description
+
+|`+id+`
+|team 식별자
+
+|===
+==== Request Body
+[source,options="nowrap"]
+----
+{
+  "title" : "patch title",
+  "explanation" : "수정된 팀 설명글",
+  "limit" : 5,
+  "criteria" : 2
+}
+----
+==== Request Field
+|===
+|Path|Type|Description
+
+|`+title+`
+|`+String+`
+|팀 이름
+
+|`+explanation+`
+|`+String+`
+|수정된 팀 설명글
+
+|`+limit+`
+|`+Number+`
+|팀 인원 제한
+
+|`+criteria+`
+|`+Number+`
+|강퇴 기준
+
+|===
+==== Http Response
+[source,http,options="nowrap"]
+----
+HTTP/1.1 200 OK
+Content-Type: application/json
+Content-Length: 1
+
+1
+----
+==== Response Body
+[source,options="nowrap"]
+----
+1
+----
+
+[[team_detail]]
+=== team_detail
+
+==== Http Request
+[source,http,options="nowrap"]
+----
+GET /api/team/1 HTTP/1.1
+Content-Type: application/json;charset=UTF-8
+Authorization: Bearer (accessToken)
+Refresh: Bearer (refreshToken)
+Accept: application/json
+Host: docs.api.com
+
+----
+==== Request Body
+[source,options="nowrap"]
+----
+
+----
+==== Path-Parameters
+.+/api/team/{id}+
+|===
+|Parameter|Description
+
+|`+id+`
+|team 식별자
+
+|===
+==== Http Response
+[source,http,options="nowrap"]
+----
+HTTP/1.1 200 OK
+Content-Type: application/json
+Content-Length: 115
+
+{
+  "teamId" : 1,
+  "title" : "팀 이름",
+  "explanation" : "팀 설명",
+  "limit" : 5,
+  "criteria" : 5
+}
+----
+==== Response Body
+[source,options="nowrap"]
+----
+{
+  "teamId" : 1,
+  "title" : "팀 이름",
+  "explanation" : "팀 설명",
+  "limit" : 5,
+  "criteria" : 5
+}
+----
+
+[[teamList]]
+=== teamList
+
+==== Http Request
+[source,http,options="nowrap"]
+----
+GET /api/team/list?page=1&size=10 HTTP/1.1
+Content-Type: application/json;charset=UTF-8
+Authorization: Bearer (accessToken)
+Refresh: Bearer (refreshToken)
+Accept: application/json
+Content-Length: 250
+Host: docs.api.com
+
+[ {
+  "teamId" : 1,
+  "title" : "team name",
+  "explanation" : "team explanation",
+  "limits" : 5,
+  "criteria" : 3
+}, {
+  "teamId" : 2,
+  "title" : "team name1",
+  "explanation" : "team explanation2",
+  "limits" : 3,
+  "criteria" : 0
+} ]
+----
+==== Request Parameter
+|===
+|Parameter|Description
+
+|`+page+`
+|현재 페이지
+
+|`+size+`
+|페이지 사이즈
+
+|===
+==== Http Response
+[source,http,options="nowrap"]
+----
+HTTP/1.1 200 OK
+Content-Type: application/json
+Content-Length: 399
+
+{
+  "data" : [ {
+    "teamId" : 1,
+    "title" : "team name",
+    "explanation" : "team explanation",
+    "limits" : 5,
+    "criteria" : 3
+  }, {
+    "teamId" : 2,
+    "title" : "team name1",
+    "explanation" : "team explanation2",
+    "limits" : 3,
+    "criteria" : 0
+  } ],
+  "pageInfo" : {
+    "page" : 2,
+    "size" : 10,
+    "totalElements" : 12,
+    "totalPages" : 2
+  }
+}
+----
+==== Response Body
+[source,options="nowrap"]
+----
+{
+  "data" : [ {
+    "teamId" : 1,
+    "title" : "team name",
+    "explanation" : "team explanation",
+    "limits" : 5,
+    "criteria" : 3
+  }, {
+    "teamId" : 2,
+    "title" : "team name1",
+    "explanation" : "team explanation2",
+    "limits" : 3,
+    "criteria" : 0
+  } ],
+  "pageInfo" : {
+    "page" : 2,
+    "size" : 10,
+    "totalElements" : 12,
+    "totalPages" : 2
+  }
+}
+----
+
+[[users-todo-Lists]]
+=== users-todo-Lists
+
+==== Http Request
+[source,http,options="nowrap"]
+----
+GET /api/team/todoList/1/2023-02-07 HTTP/1.1
+Content-Type: application/json;charset=UTF-8
+Authorization: Bearer (accessToken)
+Refresh: Bearer (refreshToken)
+Accept: application/json
+Host: docs.api.com
+
+----
+==== Path-Parameter
+.+/api/team/todoList/{id}/{date}+
+|===
+|Parameter|Description
+
+|`+id+`
+|team 식별자
+
+|`+date+`
+|날짜
+
+|===
+==== Http Response
+[source,http,options="nowrap"]
+----
+HTTP/1.1 200 OK
+Content-Type: application/json
+Content-Length: 647
+
+{
+  "data" : {
+    "teamId" : 1,
+    "title" : "team name",
+    "explanation" : "team explanation",
+    "usersTodoDtos" : [ {
+      "usersId" : 1,
+      "username" : "user1",
+      "todoList" : [ {
+        "id" : 1,
+        "title" : "title1",
+        "status" : true
+      }, {
+        "id" : 2,
+        "title" : "title2",
+        "status" : false
+      } ]
+    }, {
+      "usersId" : 2,
+      "username" : "user2",
+      "todoList" : [ {
+        "id" : 3,
+        "title" : "title3",
+        "status" : true
+      }, {
+        "id" : 4,
+        "title" : "title4",
+        "status" : false
+      } ]
+    } ]
+  }
+}
+----
+==== Response Body
+[source,options="nowrap"]
+----
+{
+  "data" : {
+    "teamId" : 1,
+    "title" : "team name",
+    "explanation" : "team explanation",
+    "usersTodoDtos" : [ {
+      "usersId" : 1,
+      "username" : "user1",
+      "todoList" : [ {
+        "id" : 1,
+        "title" : "title1",
+        "status" : true
+      }, {
+        "id" : 2,
+        "title" : "title2",
+        "status" : false
+      } ]
+    }, {
+      "usersId" : 2,
+      "username" : "user2",
+      "todoList" : [ {
+        "id" : 3,
+        "title" : "title3",
+        "status" : true
+      }, {
+        "id" : 4,
+        "title" : "title4",
+        "status" : false
+      } ]
+    } ]
+  }
+}
+----
+
+[[mandate_host]]
+=== mandate_host
+
+==== Http Request
+[source,http,options="nowrap"]
+----
+PATCH /api/team/host?teamId=1 HTTP/1.1
+Content-Type: application/json;charset=UTF-8
+Authorization: Bearer (accessToken)
+Refresh: Bearer (refreshToken)
+Accept: application/json
+Content-Length: 21
+Host: docs.api.com
+
+{
+  "usersId" : 1
+}
+----
+==== Request Body
+[source,options="nowrap"]
+----
+{
+  "usersId" : 1
+}
+----
+==== Request Parameter
+|===
+|Parameter|Description
+
+|`+teamId+`
+|team식별자
+
+|===
+==== Http Response
+[source,http,options="nowrap"]
+----
+HTTP/1.1 200 OK
+Content-Type: application/json
+Content-Length: 18
+
+{
+  "data" : 1
+}
+----
+==== Response Body
+[source,options="nowrap"]
+----
+{
+  "data" : 1
+}
+----
+
+[[delete_user]]
+=== delete_user
+
+==== Http Request
+[source,http,options="nowrap"]
+----
+DELETE /api/team/user?teamId=1&usersId=1 HTTP/1.1
+Authorization: Bearer (accessToken)
+Refresh: Bearer (refreshToken)
+Host: docs.api.com
+
+----
+==== Request Parameter
+|===
+|Parameter|Description
+
+|`+teamId+`
+|team식별자
+
+|`+usersId+`
+|team에 속한 user의 식별자
+
+|===
+==== Http Response
+[source,http,options="nowrap"]
+----
+HTTP/1.1 204 No Content
+
+----
+
+[[delete_team]]
+=== delete_team
+
+==== Http Request
+[source,http,options="nowrap"]
+----
+DELETE /api/team/1 HTTP/1.1
+Authentication: Bearer (accessToken)
+Refresh: Bearer (refreshToken)
+Host: docs.api.com
+
+----
+==== Path Parameter
+.+/api/team/{id}+
+|===
+|Parameter|Description
+
+|`+id+`
+|team 식별자
+
+|===
+==== Http Response
+[source,http,options="nowrap"]
+----
+HTTP/1.1 204 No Content
+
+----
