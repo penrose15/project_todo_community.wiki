@@ -73,7 +73,7 @@ Authorization: Bearer (accessToken)
 Refresh: Bearer (refreshToken)
 Accept: application/json
 Content-Length: 149
-Host: docs.api.com
+Host: http://todolist-community:8080
 
 {
   "title" : "patch title",
@@ -142,7 +142,7 @@ Content-Type: application/json;charset=UTF-8
 Authorization: Bearer (accessToken)
 Refresh: Bearer (refreshToken)
 Accept: application/json
-Host: docs.api.com
+Host: http://todolist-community:8080
 
 ----
 
@@ -179,8 +179,7 @@ Content-Type: application/json;charset=UTF-8
 Authorization: Bearer (accessToken)
 Refresh: Bearer (refreshToken)
 Accept: application/json
-Host: docs.api.com
-
+Host: http://todolist-community:8080
 ----
 ==== PathParameters
 .+/api/todo/posts/done/{id}+
@@ -210,7 +209,7 @@ Authorization: Bearer (accessToken)
 Refresh: Bearer (refreshToken)
 Accept: application/json
 Content-Length: 125
-Host: docs.api.com
+Host: http://todolist-community:8080
 
 [ {
   "id" : 1,
@@ -311,7 +310,7 @@ Content-Type: application/json;charset=UTF-8
 Authorization: Bearer (accessToken)
 Refresh: Bearer (refreshToken)
 Accept: application/json
-Host: docs.api.com
+Host: http://todolist-community:8080
 
 ----
 ==== PathParameters
@@ -342,7 +341,7 @@ Authorization: Bearer (accessToken)
 Refresh: Bearer (refreshToken)
 Accept: application/json
 Content-Length: 24
-Host: docs.api.com
+Host: http://todolist-community:8080
 
 {
   "ids" : [ 1, 2 ]
@@ -384,7 +383,7 @@ POST /api/user/account HTTP/1.1
 Content-Type: application/json;charset=UTF-8
 Accept: application/json
 Content-Length: 62
-Host: docs.api.com
+Host: http://todolist-community:8080
 
 {
   "email" : "abc@gmail.com",
@@ -398,6 +397,8 @@ Host: docs.api.com
   "email" : "abc@gmail.com",
   "password" : "abcd1234!"
 }
+
+
 ----
 ==== Request Field
 |===
@@ -430,7 +431,7 @@ Content-Type: application/json;charset=UTF-8
 Authorization: Bearer (accessToken)
 Refresh: Bearer (refreshToken)
 Accept: application/json
-Host: docs.api.com
+Host: http://todolist-community:8080
 
 ----
 
@@ -460,7 +461,7 @@ Content-Type: application/json;charset=UTF-8
 Authorization: Bearer (accessToken)
 Refresh: Bearer (refreshToken)
 Accept: application/json
-Host: docs.api.com
+Host: http://todolist-community:8080
 
 ----
 
@@ -486,7 +487,7 @@ Authorization: Bearer (accessToken)
 Refresh: Bearer (refreshToken)
 Accept: application/json
 Content-Length: 182
-Host: docs.api.com
+Host: http://todolist-community:8080
 
 {
   "title" : "title",
@@ -553,7 +554,7 @@ Authorization: Bearer (accessToken)
 Refresh: Bearer (refreshToken)
 Accept: application/json
 Content-Length: 112
-Host: docs.api.com
+Host: http://todolist-community:8080
 
 {
   "title" : "patch title",
@@ -628,7 +629,7 @@ Content-Type: application/json;charset=UTF-8
 Authorization: Bearer (accessToken)
 Refresh: Bearer (refreshToken)
 Accept: application/json
-Host: docs.api.com
+Host: http://todolist-community:8080
 
 ----
 ==== Request Body
@@ -684,7 +685,7 @@ Authorization: Bearer (accessToken)
 Refresh: Bearer (refreshToken)
 Accept: application/json
 Content-Length: 250
-Host: docs.api.com
+Host: http://todolist-community:8080
 
 [ {
   "teamId" : 1,
@@ -777,7 +778,7 @@ Content-Type: application/json;charset=UTF-8
 Authorization: Bearer (accessToken)
 Refresh: Bearer (refreshToken)
 Accept: application/json
-Host: docs.api.com
+Host: http://todolist-community:8080
 
 ----
 ==== Path-Parameter
@@ -881,7 +882,7 @@ Authorization: Bearer (accessToken)
 Refresh: Bearer (refreshToken)
 Accept: application/json
 Content-Length: 21
-Host: docs.api.com
+Host: http://todolist-community:8080
 
 {
   "usersId" : 1
@@ -930,7 +931,7 @@ Content-Length: 18
 DELETE /api/team/user?teamId=1&usersId=1 HTTP/1.1
 Authorization: Bearer (accessToken)
 Refresh: Bearer (refreshToken)
-Host: docs.api.com
+Host: http://todolist-community:8080
 
 ----
 ==== Request Parameter
@@ -960,7 +961,7 @@ HTTP/1.1 204 No Content
 DELETE /api/team/1 HTTP/1.1
 Authentication: Bearer (accessToken)
 Refresh: Bearer (refreshToken)
-Host: docs.api.com
+Host: http://todolist-community:8080
 
 ----
 ==== Path Parameter
